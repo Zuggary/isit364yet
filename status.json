@@ -77,8 +77,8 @@
   {
    "id": "azure",
    "name": "Azure",
-   "state": "issues",
-   "note": "Azure Storage experiencing issues across multiple regions"
+   "state": "up",
+   "note": ""
   },
   {
    "id": "work",
@@ -105,5 +105,5 @@
    "note": ""
   }
  ],
- "services_checked": "2026-12-14T04:30:49Z"
+ "services_checked": "2026-12-14T04:40:46Z"
 }
