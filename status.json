@@ -89,8 +89,8 @@
   {
    "id": "devops",
    "name": "Azure DevOps",
-   "state": "issues",
-   "note": "Investigating a service disruption"
+   "state": "up",
+   "note": "Service maintenance is in effect"
   },
   {
    "id": "github",
@@ -105,5 +105,5 @@
    "note": ""
   }
  ],
- "services_checked": "2026-12-14T16:20:50Z"
+ "services_checked": "2026-12-14T16:30:47Z"
 }
