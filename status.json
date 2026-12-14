@@ -77,8 +77,8 @@
   {
    "id": "azure",
    "name": "Azure",
-   "state": "issues",
-   "note": "Active- Azure DNS"
+   "state": "up",
+   "note": ""
   },
   {
    "id": "work",
@@ -105,5 +105,5 @@
    "note": ""
   }
  ],
- "services_checked": "2026-12-14T17:20:48Z"
+ "services_checked": "2026-12-14T17:30:49Z"
 }
