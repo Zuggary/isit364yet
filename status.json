@@ -30,5 +30,80 @@
    "t": "2026-11-15T03:50:48Z",
    "status": "Operational"
   }
- ]
+ ],
+ "services": [
+  {
+   "id": "m365",
+   "name": "Microsoft 365",
+   "state": "up",
+   "note": ""
+  },
+  {
+   "id": "outlook",
+   "name": "Outlook.com",
+   "state": "up",
+   "note": ""
+  },
+  {
+   "id": "teams",
+   "name": "Teams (free)",
+   "state": "up",
+   "note": ""
+  },
+  {
+   "id": "onedrive",
+   "name": "OneDrive",
+   "state": "up",
+   "note": ""
+  },
+  {
+   "id": "copilot",
+   "name": "Copilot",
+   "state": "up",
+   "note": ""
+  },
+  {
+   "id": "office",
+   "name": "Office on the web",
+   "state": "up",
+   "note": ""
+  },
+  {
+   "id": "little",
+   "name": "To Do, Lists and more",
+   "state": "up",
+   "note": ""
+  },
+  {
+   "id": "azure",
+   "name": "Azure",
+   "state": "issues",
+   "note": "Azure Storage experiencing issues across multiple regions"
+  },
+  {
+   "id": "work",
+   "name": "Work Teams, Exchange, sign-in",
+   "state": "unknown",
+   "note": "Microsoft shows these only to a company's IT admin"
+  },
+  {
+   "id": "devops",
+   "name": "Azure DevOps",
+   "state": "up",
+   "note": "Service maintenance is in effect"
+  },
+  {
+   "id": "github",
+   "name": "GitHub",
+   "state": "up",
+   "note": ""
+  },
+  {
+   "id": "xbox",
+   "name": "Xbox",
+   "state": "up",
+   "note": ""
+  }
+ ],
+ "services_checked": "2026-12-14T04:00:48Z"
 }
