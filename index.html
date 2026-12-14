@@ -397,6 +397,49 @@
   body:has(dialog[open]) { overflow: hidden; }
   @media (prefers-reduced-motion: reduce) { .climber, .climber .cl-in { animation: none; transition: none; } .climber .cl-in { transform: rotate(-4deg); } .hop, .cab, #peek svg, .result:popover-open { animation: none; transition: none; } :root { transition: none; } }
   #confetti { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 5; }
+
+  /* ---------- the other services (round 9): one cloud each ---------- */
+  .also { margin: 6px 0 0; text-align: center; font-weight: 700; }
+  .also a { color: var(--ink); background: var(--four); border: 2px solid var(--ink); border-radius: 999px; padding: 10px 16px; display: inline-block; min-height: 44px; }
+  #nb { margin-top: 56px; margin-bottom: 40px; text-align: center; }
+  #nb h2 { font: 800 clamp(30px, 5vw, 46px)/1.08 var(--head); margin: 0 0 6px; }
+  #nb-sum { margin: 0 auto 26px; max-width: 34em; font-size: 19px; }
+  .clouds { list-style: none; margin: 0 auto; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 22px 10px; }
+  .clouds li { display: flex; flex-direction: column; align-items: center; width: calc(50% - 5px); min-width: 0; }
+  @media (min-width: 720px) { .clouds li { width: 170px; } }
+  .clouds li[data-s="issues"], .clouds li[data-s="down"] { width: 100%; max-width: 420px; }
+  #nb-trouble { margin-bottom: 30px; }
+  #nb-trouble:empty { display: none; }
+  .clouds li[data-s="unknown"] { width: 100%; max-width: 420px; margin-top: 12px; }
+  li[data-s="unknown"] h3, li[data-s="unknown"] p { font-size: 17px; }
+  .puff { border: 0; background: none; padding: 0; width: 100%; max-width: 128px; min-height: 44px; }
+  li[data-s="issues"] .puff, li[data-s="down"] .puff { max-width: 250px; }
+  .puff svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .clouds h3 { margin: 2px 0 0; font: 700 16px/1.25 var(--text); overflow-wrap: break-word; }
+  li[data-s="issues"] h3, li[data-s="down"] h3 { font: 800 30px/1.15 var(--head); margin-top: 14px; }
+  .st { font-size: 16px; }
+  .clouds li.noted .st { background: var(--four); border: 2px solid var(--ink); border-radius: 999px; padding: 1px 10px; margin-top: 3px; font-weight: 700; }
+  li[data-s="issues"] .st, li[data-s="down"] .st { border: 2px solid var(--ink); font-weight: 700; font-size: 17px; border-radius: 999px; padding: 2px 16px; margin-top: 4px; background: var(--four); }
+  li[data-s="down"] .st { background: var(--five); }
+  .clouds p { margin: 6px 0 0; font-size: 14px; line-height: 1.35; max-width: 20em; overflow-wrap: break-word; }
+  li[data-s="issues"] p, li[data-s="down"] p { font-size: 17px; font-weight: 600; }
+  .nb-fine { margin: 30px auto 0; max-width: 40em; font-size: 16px; line-height: 1.8; }
+  .nb-fine a { color: inherit; }
+  #nb-still { margin-top: 14px; }
+  @media (prefers-reduced-motion: no-preference) {
+    .puff .bob { animation: nb-bob 4.2s ease-in-out infinite alternate; animation-delay: var(--d); }
+    li[data-s="issues"] .puff .bob { animation: nb-shiver 1.6s ease-in-out infinite; }
+    li[data-s="down"] .puff .bob { animation: nb-sag 3s ease-in-out infinite alternate; }
+    .puff .drop { animation: nb-drop 1.3s linear infinite; }
+    .puff .drop:nth-of-type(2n) { animation-delay: -.6s; }
+    .puff .hop { animation: nb-hop .6s ease-out; transform-origin: 80px 80px; }
+  }
+  #nb.still .puff * { animation: none !important; }
+  @keyframes nb-bob { from { transform: translateY(-3px); } to { transform: translateY(5px); } }
+  @keyframes nb-shiver { 0%, 100% { transform: translateX(0) rotate(0); } 25% { transform: translateX(-3px) rotate(-2deg); } 75% { transform: translateX(3px) rotate(2deg); } }
+  @keyframes nb-sag { from { transform: translateY(6px) rotate(-6deg); } to { transform: translateY(12px) rotate(-9deg); } }
+  @keyframes nb-drop { from { transform: translateY(-6px); opacity: 1; } to { transform: translateY(16px); opacity: 0; } }
+  @keyframes nb-hop { 40% { transform: translateY(-16px) scale(1.06); } }
 </style>
 </head>
 <body>
@@ -404,6 +447,7 @@
 <header class="hero wrap">
   <h1><svg class="layer back" viewBox="-20 -6 148 100" aria-hidden="true" focusable="false"><path d="M0 40a34 34 0 0 1 60-18a26 26 0 0 1 44 18a14 14 0 0 1 0 28H0a14 14 0 0 1 0-28z"/></svg><span class="q">Is it 364 yet?</span><span id="answer">Not today.</span><svg class="layer front" viewBox="-30 -34 76 52" aria-hidden="true" focusable="false"><path d="M-22 0q10-14 30-8l14-6l-4 12q-4 14-24 14q-14 0-16-12z" fill="#6E6A8F"/><path d="M-8 -2q8-24 22-26q-2 16-10 28z" fill="#2B2550"/><circle cx="14" cy="-9" r="2" fill="#FFFFFF"/><rect x="20" y="-4" width="20" height="13" rx="2" fill="#FFFFFF" stroke="#2B2550" stroke-width="1.5"/><path d="M20 -4l10 7l10-7" fill="none" stroke="#2B2550" stroke-width="1.5"/><path d="M27 13l6 6M33 13l-6 6" stroke="#FF5C7A" stroke-width="2.4" stroke-linecap="round"/></svg></h1>
   <p class="lead"><svg class="mailx" viewBox="0 0 44 32" aria-hidden="true" focusable="false"><rect x="2" y="4" width="34" height="24" rx="4" fill="#FFFFFF" stroke="#2B2550" stroke-width="3"/><path d="M4 7l15 12L34 7" fill="none" stroke="#2B2550" stroke-width="3" stroke-linejoin="round"/><circle cx="35" cy="9" r="8" fill="#FF5C7A" stroke="#2B2550" stroke-width="2.5"/><path d="M32 6l6 6M38 6l-6 6" stroke="#2B2550" stroke-width="2.5" stroke-linecap="round"/></svg><span id="lead"><b>Microsoft 365 email works.</b> If it ever stays down 24 hours, the 5 falls and 365 turns into 364.</span><span class="why" id="lead-past"><a href="past/">See past outages&nbsp;&rarr;</a></span><span class="why" id="lead-why" hidden>On a paid business plan? <a href="https://www.downtimecredit.com/">See if you can ask for a service credit&nbsp;&rarr;</a></span></p>
+  <p class="also" id="nb-also" hidden><a href="#nb" id="nb-also-a"></a></p>
   <p class="parody">An independent parody. Not connected to Microsoft.</p>
   <div class="sign" id="sign">
     <svg id="art" viewBox="0 0 1000 700" aria-hidden="true" focusable="false"></svg>
@@ -459,6 +503,15 @@
     <button class="btn alt" id="pc-close" type="button" autofocus>Close</button>
   </div>
 </dialog>
+
+  <section class="wrap" id="nb" aria-labelledby="nb-h" hidden>
+    <h2 id="nb-h">How are the neighbours?</h2>
+    <p id="nb-sum" role="status"></p>
+    <ul class="clouds" id="nb-trouble"></ul>
+    <ul class="clouds" id="nb-list"></ul>
+    <p class="nb-fine"><span id="nb-read"></span> From the public status pages of <a href="https://status.cloud.microsoft/" rel="noopener">Microsoft 365</a>, <a href="https://azure.status.microsoft/status" rel="noopener">Azure</a>, <a href="https://status.dev.azure.com/" rel="noopener">Azure DevOps</a>, <a href="https://www.githubstatus.com/" rel="noopener">GitHub</a> and <a href="https://support.xbox.com/xbox-live-status" rel="noopener">Xbox</a>. A company's own Microsoft 365 can have trouble these pages do not show.</p>
+    <button class="btn alt" id="nb-still" type="button" aria-pressed="false">Hold the clouds still</button>
+  </section>
 
   <section class="wrap" aria-labelledby="toys-h">
     <div class="shaft posts">
@@ -2739,6 +2792,122 @@ var ART364 = (function () {
     });
   });
 })();
+</script>
+<script>
+/* The other services (round 9). Reads status.json "services"; draws one cloud each. All text from a feed goes in as text, never as markup. */
+(function () {
+  if (!window.fetch) { return; }
+  var INK = "#2B2550", OLD_MS = 3 * 3600000;
+  var WORD = { up: "Up", issues: "Problems", down: "Down", unknown: "Can\u2019t tell" };
+  var FILL = { up: "#FFFFFF", issues: "#FFC233", down: "#FF5C7A", unknown: "#E0E6F6" };
+  var line = 'fill="none" stroke="' + INK + '" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"';
+  var solid = 'fill="#FFFFFF" stroke="' + INK + '" stroke-width="2.5" stroke-linejoin="round"';
+  /* One small thing each cloud holds, so they can be told apart. Our own shapes, no logos. */
+  var PROP = {
+    m365: '<rect x="-13" y="-12" width="26" height="24" rx="4" ' + solid + '/><path d="M-13 -4h26M-6 -16v8M6 -16v8" ' + line + '/>',
+    outlook: '<rect x="-15" y="-10" width="30" height="21" rx="3" ' + solid + '/><path d="M-13 -8L0 3L13 -8" ' + line + '/>',
+    teams: '<path d="M-14 -11h28v18h-15l-8 8v-8h-5z" ' + solid + '/>',
+    onedrive: '<path d="M-15 -8h10l4 4h16v16h-30z" ' + solid + '/>',
+    copilot: '<path d="M0 -16L4 -4L16 0L4 4L0 16L-4 4L-16 0L-4 -4z" ' + solid + '/>',
+    office: '<path d="M-11 -15h15l8 8v22h-23z" ' + solid + '/><path d="M-5 -2h11M-5 6h11" ' + line + '/>',
+    little: '<rect x="-13" y="-13" width="26" height="26" rx="5" ' + solid + '/><path d="M-6 0l5 5l9 -10" ' + line + '/>',
+    azure: '<path d="M-15 1h14v14h-14zM2 1h14v14h-14zM-6 -15h14v14h-14z" ' + solid + '/>',
+    work: '<rect x="-15" y="-6" width="30" height="19" rx="3" ' + solid + '/><path d="M-6 -6v-6h12v6M-15 2h30" ' + line + '/>',
+    devops: '<circle r="11" ' + solid + '/><path d="M0 -17v6M0 11v6M-17 0h6M11 0h6M-12 -12l4 4M8 8l4 4M12 -12l-4 4M-8 8l-4 4" ' + line + '/>',
+    github: '<path d="M-8 -9v18M-8 3c0 -8 16 -2 16 -10" ' + line + '/><circle cx="-8" cy="-11" r="5" ' + solid + '/><circle cx="-8" cy="11" r="5" ' + solid + '/><circle cx="8" cy="-9" r="5" ' + solid + '/>',
+    xbox: '<path d="M-10 -8h20c8 0 11 18 6 19c-4 1 -7 -6 -10 -6h-12c-3 0 -6 7 -10 6c-5 -1 -2 -19 6 -19z" ' + solid + '/><path d="M-10 -1h8M-6 -5v8M7 -1h.1M11 2h.1" ' + line + '/>'
+  };
+  var CLOUD = "M34 96a27 27 0 0 1 -4 -53a34 34 0 0 1 58 -18a30 30 0 0 1 46 22a25 25 0 0 1 -6 49z";
+  var LOOK = [[0, 1], [3, 0], [-3, 1], [1, -2], [-2, -1]];  /* where each cloud is looking */
+  function eyes(y, i) {
+    var g = LOOK[i % LOOK.length];
+    return [64, 96].map(function (x) {
+      return '<circle cx="' + x + '" cy="' + y + '" r="11" fill="#EEF3FA"/><circle cx="' + (x + g[0]) + '" cy="' + (y + g[1]) + '" r="6" fill="' + INK + '"/><circle cx="' + (x + g[0] + 2) + '" cy="' + (y + g[1] - 2) + '" r="2" fill="#FFFFFF"/>';
+    }).join("");
+  }
+  var FACE = {
+    up: function (i) { return eyes(60, i) + (i % 3 === 1 ? '<path d="M70 76q10 16 20 0z" fill="' + INK + '"/>' : '<path d="M68 76q12 11 24 0" ' + line + '/>'); },
+    issues: function (i) { return eyes(62, i) + '<path d="M50 46l18 -7M110 46l-18 -7M66 84q7 -7 14 0t14 0" ' + line + '/><path d="M128 40q10 15 0 19q-10 -4 0 -19z" fill="#FFFFFF" stroke="' + INK + '" stroke-width="2.5"/>'; },
+    down: function () { return '<path d="M55 55l14 14M69 55l-14 14M91 55l14 14M105 55l-14 14M66 86q14 -13 28 0" ' + line + '/>'; },
+    unknown: function (i) { return eyes(62, i) + '<path d="M70 82h20" ' + line + '/><text x="132" y="32" font-size="40" font-weight="700" fill="' + INK + '">?</text>'; }
+  };
+  var SHAPES = [CLOUD,
+    "M36 96a24 24 0 0 1 -6 -47a28 28 0 0 1 40 -22a32 32 0 0 1 56 8a27 27 0 0 1 2 61z",
+    "M30 96a22 22 0 0 1 4 -42a40 40 0 0 1 74 -20a34 34 0 0 1 28 62z"];
+  var NOTE = '<g transform="translate(30 30) rotate(-10)"><path d="M-13 -13h26v18l-8 8h-18z" fill="#FFC233" stroke="' + INK + '" stroke-width="2.5" stroke-linejoin="round"/><path d="M-6 -5h12M-6 2h7" stroke="' + INK + '" stroke-width="2.5" stroke-linecap="round"/></g>';
+  function drops(n) {
+    var o = "", i, x;
+    for (i = 0; i < n; i++) { x = 40 + i * (78 / (n - 1)); o += '<path class="drop" d="M' + x + ' 99l-4 11" stroke="' + INK + '" stroke-width="4.5" stroke-linecap="round"/>'; }
+    return o;
+  }
+  function art(id, st, i, note) {
+    return '<svg viewBox="0 0 160 126" aria-hidden="true" focusable="false"><g class="jump"><g class="bob">' +
+      '<path d="' + SHAPES[st === "up" ? i % 3 : 0] + '" fill="' + (st === "unknown" ? "none" : FILL[st]) + '"' + (st === "unknown" ? ' stroke="' + INK + '" stroke-width="3.5" stroke-dasharray="8 9" stroke-linecap="round"' : "") + '/>' +
+      FACE[st](i) + '<g transform="translate(128 86)">' + (PROP[id] || "") + '</g>' + (st === "up" && note ? NOTE : "") + '</g></g>' +
+      (st === "issues" ? drops(5) : st === "down" ? drops(5) : "") + '</svg>';
+  }
+  function $(id) { return document.getElementById(id); }
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) { e.className = cls; } if (text) { e.textContent = text; } return e; }
+  var drawn = "";
+  function draw(j) {
+    var list = j && j.services, at = j && Date.parse(j.services_checked);
+    if (!Array.isArray(list) || !list.length || !at) { return; }
+    var old = Date.now() - at > OLD_MS, rank = { down: 0, issues: 1, up: 2, unknown: 3 };
+    var tiles = list.map(function (t) {
+      var st = WORD.hasOwnProperty(t.state) ? t.state : "unknown";
+      return { id: String(t.id), name: String(t.name), st: old ? "unknown" : st, note: old ? "This reading is old" : String(t.note || "") };
+    });
+    tiles.sort(function (a, b) { return rank[a.st] - rank[b.st]; });
+    var key = JSON.stringify(tiles) + at;
+    if (key === drawn) { return; }
+    drawn = key;
+    var ul = $("nb-list"), top = $("nb-trouble");
+    ul.textContent = "";
+    top.textContent = "";
+    tiles.forEach(function (t, i) {
+      var li = el("li"), b = el("button", "puff");
+      li.setAttribute("data-s", t.st);
+      if (t.st === "up" && t.note) { li.className = "noted"; }
+      b.type = "button";
+      b.setAttribute("aria-label", "Poke the " + t.name + " cloud");
+      b.style.setProperty("--d", (-0.7 * i) + "s");
+      b.innerHTML = art(t.id, t.st, i, !!t.note);
+      b.addEventListener("click", function () {
+        var g = b.querySelector(".jump");
+        g.classList.remove("hop"); g.getBoundingClientRect(); g.classList.add("hop");
+      });
+      li.appendChild(b);
+      li.appendChild(el("h3", "", t.name));
+      li.appendChild(el("span", "st", t.st === "up" && t.note ? "Up, notice posted" : WORD[t.st]));
+      if (t.note && t.st !== "up") { li.appendChild(el("p", "", t.note)); }
+      (t.st === "issues" || t.st === "down" ? top : ul).appendChild(li);
+    });
+    var bad = tiles.filter(function (t) { return t.st === "issues" || t.st === "down"; });
+    var up = tiles.filter(function (t) { return t.st === "up"; }).length, dark = tiles.length - up - bad.length;
+    var names = bad.map(function (t) { return t.name; }).join(", ");
+    var sum = old ? "We have not had a fresh reading, so we will not guess." :
+      bad.length ? names + (bad.length > 1 ? " have problems. " : " has problems. ") + up + " others report up." :
+      "All " + up + " we can read report up.";
+    var noted = tiles.filter(function (t) { return t.st === "up" && t.note; }).map(function (t) { return t.name; });
+    if (!old && noted.length) { sum += " Notice posted: " + noted.join(", ") + "."; }
+    if (!old && dark) { sum += " " + dark + " we can\u2019t tell."; }
+    $("nb-sum").textContent = sum;
+    $("nb-also").hidden = !bad.length;
+    $("nb-also-a").textContent = bad.length ? "Also right now: " + names + (bad.length > 1 ? " have problems" : " has problems") : "";
+    var when = new Intl.DateTimeFormat(undefined, { weekday: "short", hour: "numeric", minute: "2-digit" }).format(new Date(at));
+    $("nb-read").textContent = "Last read " + when + " your time.";
+    $("nb").hidden = false;
+  }
+  function read() {
+    fetch("status.json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : null; }).then(draw).catch(function () {});
+  }
+  $("nb-still").addEventListener("click", function () {
+    var on = $("nb").classList.toggle("still");
+    this.setAttribute("aria-pressed", on ? "true" : "false");
+  });
+  read();
+  setInterval(read, 300000);
+}());
 </script>
 <script data-counter>
   // Cloudflare Web Analytics: counts visits, sets no cookie (see privacy.html). It loads on the live site only, so tests and local copies send nothing.

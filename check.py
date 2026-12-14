@@ -5,6 +5,7 @@ Reads Microsoft's public status feed and keeps status.json (version 2):
 one current incident, a list of closed ones. See README.md for the tracking rules.
 On any error this script changes nothing, prints the reason to stderr and exits 1.
 """
+import xml.etree.ElementTree as ET
 import copy, json, os, sys, tempfile, urllib.request
 from datetime import datetime, timedelta, timezone
 
@@ -185,6 +186,105 @@ def write_atomic(path, data):
         raise
 
 
+# ---- the other Microsoft services (round 9): one tile each on the page --------
+# A tile is up / issues / down / unknown. A feed that cannot be read gives unknown, never up.
+AZURE_FEED = "https://azure.status.microsoft/en-us/status/feed/"
+DEVOPS_FEED = "https://status.dev.azure.com/_apis/status/health?api-version=7.1-preview.1"
+GITHUB_FEED = "https://www.githubstatus.com/api/v2/summary.json"
+XBOX_FEED = "https://xnotify.xboxlive.com/servicestatusv6/US/en-US"
+CONSUMER = [("m365", "Microsoft 365", "M365Consumer"), ("outlook", "Outlook.com", "Outlook.com"),
+            ("teams", "Teams (free)", "TeamsforLife"), ("onedrive", "OneDrive", "OneDriveConsumer"),
+            ("copilot", "Copilot", "CopilotConsumer"), ("office", "Office on the web", "OfficeOnlineConsumer"),
+            ("little", "To Do, Lists and more", "microsofttodo ConsumerList Whiteboard YourPhone")]
+RANK = {"up": 0, "unknown": 1, "issues": 2, "down": 3}
+UP_WORDS = {"operational", "service restored", "false positive", "post-incident report published"}
+
+
+def get(url):
+    req = urllib.request.Request(url, headers={"User-Agent": "isit364yet-scorekeeper"})
+    with urllib.request.urlopen(req, timeout=20) as r:
+        return r.read().decode("utf-8-sig")
+
+
+def ms_state(word):
+    if not isinstance(word, str) or not word.strip():
+        return "unknown"
+    low = word.strip().lower()
+    if low in UP_WORDS:
+        return "up"
+    return "down" if "interruption" in low or "outage" in low else "issues"
+
+
+def tile(key, name, state, note=""):
+    return {"id": key, "name": name, "state": state, "note": note[:90]}
+
+
+def consumer_tiles(text):
+    by = {x.get("ServiceWorkloadName"): x.get("Status") for x in json.loads(text)}
+    out = []
+    for key, name, rows in CONSUMER:
+        state, word = max(((ms_state(by.get(w)), by.get(w)) for w in rows.split()), key=lambda x: RANK[x[0]])
+        out.append(tile(key, name, state, "" if state in ("up", "unknown") else str(word).strip()))
+    return out
+
+
+def azure_tiles(text):
+    root = ET.fromstring(text.strip())
+    if root.tag != "rss" or root.find("channel") is None:
+        raise ValueError("not the Azure feed")
+    items = root.findall("channel/item")
+    title = (items[0].findtext("title") or "").strip() if items else ""
+    entra = any("Entra" in (c.text or "") or "Active Directory" in (c.text or "") for i in items for c in i.findall("category"))
+    return [tile("azure", "Azure", "issues" if items else "up", title),
+            tile("work", "Work Teams, Exchange, sign-in", "issues" if entra else "unknown",
+                 "Azure reports a sign-in (Entra) problem" if entra else "Microsoft shows these only to a company's IT admin")]
+
+
+def devops_tiles(text):
+    st = json.loads(text)["status"]
+    health = str(st["health"]).lower()
+    state = {"healthy": "up", "advisory": "up", "degraded": "issues", "unhealthy": "down"}.get(health, "unknown")
+    return [tile("devops", "Azure DevOps", state, str(st.get("message") or "").strip() if health != "healthy" else "")]
+
+
+def github_tiles(text):
+    d = json.loads(text)
+    names = {"operational": "up", "degraded_performance": "issues", "partial_outage": "issues",
+             "under_maintenance": "issues", "major_outage": "down"}
+    state = max([names.get(c["status"], "unknown") for c in d["components"]], key=RANK.get)
+    if d["status"]["indicator"] == "critical":
+        state = "down"
+    return [tile("github", "GitHub", state, "" if state == "up" else str(d["status"]["description"]))]
+
+
+def xbox_tiles(text):
+    root = ET.fromstring(text.strip())
+    overall = root.findtext("Status/Overall/State")
+    if root.tag != "ServiceStatus" or not overall:
+        raise ValueError("not the Xbox feed")
+    up = overall == "None"
+    return [tile("xbox", "Xbox", "up" if up else "issues", "" if up else "Xbox reports: " + overall)]
+
+
+SOURCES = [(FEED, consumer_tiles, [(k, n) for k, n, _ in CONSUMER]),
+           (AZURE_FEED, azure_tiles, [("azure", "Azure"), ("work", "Work Teams, Exchange, sign-in")]),
+           (DEVOPS_FEED, devops_tiles, [("devops", "Azure DevOps")]),
+           (GITHUB_FEED, github_tiles, [("github", "GitHub")]),
+           (XBOX_FEED, xbox_tiles, [("xbox", "Xbox")])]
+
+
+def services(fetch=None):
+    """-> the tiles. Never raises: a feed that fails gives unknown tiles."""
+    tiles = []
+    for url, parse, names in SOURCES:
+        try:
+            tiles += parse((fetch or get)(url))
+        except Exception as e:
+            print("cannot read", url, e, file=sys.stderr)
+            tiles += [tile(k, n, "unknown", "We could not read the status page") for k, n in names]
+    return tiles
+
+
 def main(argv=None):
     argv = sys.argv[1:] if argv is None else argv
     feed_file = None
@@ -204,6 +304,11 @@ def main(argv=None):
         state = json.load(f)
     now = datetime.now(timezone.utc).replace(microsecond=0)
     new, changed = step(state, word, now)
+    if not feed_file:  # a test run reads no network
+        new["services"] = services()
+        new["services_checked"] = iso(now)
+        changed = True
+        print("services", " ".join("%s=%s" % (t["id"], t["state"]) for t in new["services"]))
     if changed:
         write_atomic(PATH, new)
         print(iso(now), word, "current:", new["current"], "closed:", len(new["incidents"]), "written")
