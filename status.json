@@ -1,6 +1,6 @@
 {
  "v": 2,
- "checked": "2026-12-15T10:10:02Z",
+ "checked": "2026-12-15T11:10:01Z",
  "status": "Operational",
  "tracking_since": "2026-11-12",
  "current": null,
@@ -89,8 +89,8 @@
   {
    "id": "devops",
    "name": "Azure DevOps",
-   "state": "up",
-   "note": "Service maintenance is in effect"
+   "state": "issues",
+   "note": "Investigating a service disruption"
   },
   {
    "id": "github",
@@ -105,5 +105,5 @@
    "note": ""
   }
  ],
- "services_checked": "2026-12-15T11:00:47Z"
+ "services_checked": "2026-12-15T11:10:01Z"
 }
