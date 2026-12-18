@@ -95,8 +95,8 @@
   {
    "id": "github",
    "name": "GitHub",
-   "state": "unknown",
-   "note": "We could not read the status page"
+   "state": "up",
+   "note": ""
   },
   {
    "id": "xbox",
@@ -105,5 +105,5 @@
    "note": ""
   }
  ],
- "services_checked": "2026-12-18T13:40:49Z"
+ "services_checked": "2026-12-18T13:50:01Z"
 }
