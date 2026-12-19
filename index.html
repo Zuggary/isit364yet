@@ -398,6 +398,12 @@
   @media (prefers-reduced-motion: reduce) { .climber, .climber .cl-in { animation: none; transition: none; } .climber .cl-in { transform: rotate(-4deg); } .hop, .cab, #peek svg, .result:popover-open { animation: none; transition: none; } :root { transition: none; } }
   #confetti { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 5; }
 
+  /* ---------- other places to look (round 10) ---------- */
+  #nw { margin-top: 24px; margin-bottom: 48px; text-align: center; }
+  #nw h2 { font: 800 clamp(26px, 4vw, 36px)/1.12 var(--head); margin: 0 0 6px; }
+  .nw-warn { font-weight: 700; margin: 0 auto 14px; max-width: 34em; }
+  .nw-more a { color: var(--ink); display: inline-block; min-height: 44px; line-height: 44px; padding: 0 10px; font-weight: 700; }
+
   /* ---------- the other services (round 9): one cloud each ---------- */
   .also { margin: 6px 0 0; text-align: center; font-weight: 700; }
   .also a { color: var(--ink); background: var(--four); border: 2px solid var(--ink); border-radius: 999px; padding: 10px 16px; display: inline-block; min-height: 44px; }
@@ -511,6 +517,18 @@
     <ul class="clouds" id="nb-list"></ul>
     <p class="nb-fine"><span id="nb-read"></span> From the public status pages of <a href="https://status.cloud.microsoft/" rel="noopener">Microsoft 365</a>, <a href="https://azure.status.microsoft/status" rel="noopener">Azure</a>, <a href="https://status.dev.azure.com/" rel="noopener">Azure DevOps</a>, <a href="https://www.githubstatus.com/" rel="noopener">GitHub</a> and <a href="https://support.xbox.com/xbox-live-status" rel="noopener">Xbox</a>. A company's own Microsoft 365 can have trouble these pages do not show.</p>
     <button class="btn alt" id="nb-still" type="button" aria-pressed="false">Hold the clouds still</button>
+  </section>
+
+  <section class="wrap" id="nw" aria-labelledby="nw-h">
+    <h2 id="nw-h">Look around for yourself</h2>
+    <p class="nw-warn">Other places, not checked by us and not from Microsoft. Nothing there changes the count.</p>
+    <p class="nw-more">
+      <a href="https://news.google.com/search?q=Microsoft%20outage" rel="noopener nofollow">News</a>
+      <a href="https://x.com/search?q=%22Microsoft%20365%22%20down&amp;f=live" rel="noopener nofollow">X</a>
+      <a href="https://www.reddit.com/r/sysadmin/search/?q=outage&amp;restrict_sr=1&amp;sort=new" rel="noopener nofollow">Reddit, r/sysadmin</a>
+      <a href="https://bsky.app/search?q=%22Microsoft%20365%22%20down" rel="noopener nofollow">Bluesky</a>
+      <a href="https://x.com/MSFT365Status" rel="noopener nofollow">@MSFT365Status</a></p>
+    <p class="nb-fine">Independent site, not affiliated with Microsoft.</p>
   </section>
 
   <section class="wrap" aria-labelledby="toys-h">
