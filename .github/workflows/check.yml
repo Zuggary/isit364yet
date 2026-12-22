@@ -13,7 +13,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
+      # ref: main (fix of 21 Dec 2026): a run that waited in the queue behind another one would otherwise check out the commit it was TRIGGERED at, and its push is then rejected (fetch first).
       - uses: actions/checkout@v4
+        with:
+          ref: main
       # A failed check turns this step red and stops the job, so nothing is committed.
       - run: python3 check.py
       - run: |
@@ -21,7 +24,12 @@ jobs:
           git config user.email "scorekeeper@users.noreply.github.com"
           git add status.json
           git diff --cached --quiet || git commit -m "score: $(date -u +%H:%MZ)"
-          git push
+          for try in 1 2 3; do
+            git push && exit 0
+            git fetch origin main
+            git rebase -X theirs origin/main
+          done
+          echo "push failed 3 times"; exit 1
       # Cloudflare Pages deploy (FA44). Soft-fails so GitHub Pages stays live until cutover.
       - name: Deploy to Cloudflare Pages
         continue-on-error: true
