@@ -101,9 +101,9 @@
   {
    "id": "xbox",
    "name": "Xbox",
-   "state": "up",
-   "note": ""
+   "state": "issues",
+   "note": "Xbox reports: Impacted"
   }
  ],
- "services_checked": "2026-12-22T11:40:50Z"
+ "services_checked": "2026-12-22T11:50:31Z"
 }
