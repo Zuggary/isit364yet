@@ -1,6 +1,6 @@
 {
  "v": 2,
- "checked": "2026-12-30T19:10:36Z",
+ "checked": "2026-12-30T20:10:31Z",
  "status": "Operational",
  "tracking_since": "2026-11-12",
  "current": null,
@@ -95,8 +95,8 @@
   {
    "id": "github",
    "name": "GitHub",
-   "state": "up",
-   "note": ""
+   "state": "issues",
+   "note": "Partially Degraded Service"
   },
   {
    "id": "xbox",
@@ -105,5 +105,5 @@
    "note": ""
   }
  ],
- "services_checked": "2026-12-30T20:00:51Z"
+ "services_checked": "2026-12-30T20:10:31Z"
 }
