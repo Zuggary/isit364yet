@@ -95,8 +95,8 @@
   {
    "id": "github",
    "name": "GitHub",
-   "state": "issues",
-   "note": "Partially Degraded Service"
+   "state": "up",
+   "note": ""
   },
   {
    "id": "xbox",
@@ -105,5 +105,5 @@
    "note": ""
   }
  ],
- "services_checked": "2026-12-31T00:10:50Z"
+ "services_checked": "2026-12-31T00:20:33Z"
 }
